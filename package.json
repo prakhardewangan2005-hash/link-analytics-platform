@@ -1,7 +1,10 @@
 {
-  "name": "dub-monorepo",
+  "name": "edgelink-monorepo",
+  "version": "1.0.0",
+  "description": "High-throughput distributed link management and telemetry engine",
   "private": true,
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
+  "author": "Prakhar Dewangan",
   "scripts": {
     "build": "turbo build",
     "build:packages": "pnpm -r --filter \"./packages/**\" build",

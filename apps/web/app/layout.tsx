@@ -1,10 +1,49 @@
-import { geistMono, inter, satoshi } from "@/styles/fonts";
+import { Metadata } from "next";
 import "@/styles/globals.css";
-import { cn, constructMetadata } from "@dub/utils";
-import Script from "next/script";
-import RootProviders from "./providers";
 
-export const metadata = constructMetadata();
+export const metadata: Metadata = {
+  title: {
+    default: "EdgeLink — High-Throughput Link Attribution & Analytics",
+    template: "%s | EdgeLink",
+  },
+  description:
+    "An enterprise-grade, edge-first link attribution and real-time telemetry platform built for high-concurrency environments.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL || "https://edgelink.dev"
+  ),
+  keywords: [
+    "URL Shortener",
+    "Link Management",
+    "Edge Computing",
+    "Real-time Analytics",
+    "Telemetry",
+    "Next.js",
+    "TypeScript",
+  ],
+  authors: [
+    {
+      name: "EdgeLink Engineering",
+      url: process.env.NEXT_PUBLIC_APP_URL || "https://edgelink.dev",
+    },
+  ],
+  openGraph: {
+    title: "EdgeLink — High-Throughput Link Attribution & Analytics",
+    description:
+      "Distributed URL management, sub-millisecond edge routing, and telemetry engine.",
+    siteName: "EdgeLink",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "EdgeLink — Low Latency Link Management",
+    description:
+      "Distributed URL management, sub-millisecond edge routing, and telemetry engine.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
 
 export default function RootLayout({
   children,
@@ -12,30 +51,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={cn(satoshi.variable, inter.variable, geistMono.variable)}
-    >
-      <body>
-        <RootProviders>{children}</RootProviders>
-
-        <Script id="set-theme" strategy="beforeInteractive">
-          {`
-          (() => {
-            // Only run on referrals embed page for now
-            if (window.location.pathname !== '/embed/referrals') return;
-
-            const urlParams = new URLSearchParams(window.location.search);
-            const theme = urlParams.get('theme');
-
-            if (theme === 'dark' || (theme === 'system' && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
-              document.body.classList.add("dark");
-            } else {
-              document.body.classList.remove("dark");
-            }
-          })();
-        `}
-        </Script>
+    <html lang="en" suppressHydrationWarning>
+      <body className="min-h-screen bg-background font-sans antialiased">
+        {children}
       </body>
     </html>
   );
